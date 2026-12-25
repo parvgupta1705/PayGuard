@@ -47,7 +47,7 @@ A finance operations lead at a mid-sized manufacturer receives vendor master, in
 
 ## Resume wording after you run and understand it
 
-**LedgerGuard — Payment Risk & Reconciliation Intelligence** | Python, FastAPI, SQLite, scikit-learn, REST APIs
+**PayGuard — Payment Risk & Reconciliation Intelligence** | Python, FastAPI, SQLite, scikit-learn, REST APIs
 - Built a finance operations prototype integrating ERP-style vendor, invoice and payment records through atomic CSV/JSON ingestion, explainable control checks and an auditable human-review workflow.
 - Trained and evaluated two classifiers on 6,000 synthetic examples using separated train/validation/test splits; built an evidence-grounded investigation assistant and automated API/workflow tests.
 

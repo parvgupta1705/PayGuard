@@ -27,7 +27,7 @@ def create_app(db_path=None,seed=True):
         app.state.store=Store(db_path or os.getenv('LEDGER_DB',str(ROOT/'runtime'/'ledger.db')),RiskEngine())
         if seed:app.state.store.seed()
         yield
-    app=FastAPI(title='LedgerGuard API',version='1.0.0',description='Local finance-risk decision support prototype; does not move money.',lifespan=lifespan)
+    app=FastAPI(title='PayGuard API',version='1.0.0',description='Local finance-risk decision support prototype; does not move money.',lifespan=lifespan)
     app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
     def s():return app.state.store
     @app.exception_handler(InputError)
@@ -88,7 +88,7 @@ def create_app(db_path=None,seed=True):
         def safe(v):
             v=str(v); return "'"+v if v.startswith(('=','+','-','@','\t','\r')) else v
         for c in s().cases(limit=100000):writer.writerow([safe(c['id']),safe(c['payment_id']),safe(c['vendor_name']),f"{c['amount_paise']/100:.2f}",c['risk'],c['status'],c['score'],safe(c['reviewer']),safe(c['note'])])
-        return Response(out.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename=ledgerguard_cases.csv'})
+        return Response(out.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename=PayGuard_cases.csv'})
     return app
 
 app=create_app(seed=os.getenv('LEDGER_SEED_DEMO','1')=='1')

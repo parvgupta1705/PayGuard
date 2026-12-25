@@ -1,8 +1,8 @@
-# LedgerGuard
+# PayGuard
 
 **Enterprise payment risk & reconciliation intelligence**
 
-An end-to-end finance operations prototype designed to help an accounts-payable analyst investigate suspicious or inconsistent proposed supplier payments. LedgerGuard imports vendor master, invoice and payment records; reconciles them against seven documented control policies; trains and invokes a real classifier; opens prioritized review cases; produces evidence-grounded review packets; and captures human decisions in SQLite. It never initiates, releases or blocks a real payment.
+An end-to-end finance operations prototype designed to help an accounts-payable analyst investigate suspicious or inconsistent proposed supplier payments. PayGuard imports vendor master, invoice and payment records; reconciles them against seven documented control policies; trains and invokes a real classifier; opens prioritized review cases; produces evidence-grounded review packets; and captures human decisions in SQLite. It never initiates, releases or blocks a real payment.
 
 > **Demo boundary:** data and labels are synthetic, vendor names are fictional, and no customer ERP, bank or ClearTax system is connected. This is a local portfolio prototype, not production-ready financial software. ClearTax is not affiliated with this project.
 
@@ -10,19 +10,19 @@ An end-to-end finance operations prototype designed to help an accounts-payable 
 
 Corporate finance teams commonly deal with multiple source systems. A proposed payment can disagree with the approved invoice, name the wrong vendor, carry an unverified beneficiary or duplicate a prior payment. A risk score alone is insufficient: an analyst needs source references, actionable controls, a review trail and verifiable totals.
 
-LedgerGuard is an integration-driven redesign of my transaction monitoring concept. It focuses on the accounts-payable stage after procurement, distinct from policy Q&A and compliance checks.
+PayGuard is an integration-driven redesign of my transaction monitoring concept. It focuses on the accounts-payable stage after procurement, distinct from policy Q&A and compliance checks.
 
 ## Start in under five minutes (Windows / VS Code)
 
 Requirements: Python **3.12 (64-bit)**, PowerShell, an internet connection for installing Python dependencies, and a modern browser. Node, MySQL, MongoDB and Kafka are **not required**. The supplied model was trained with the pinned scikit-learn version; do not load arbitrary model files from untrusted sources.
 
-1. Extract the ZIP to a folder such as `D:\Projects\LedgerGuard`. Open that folder in VS Code (the folder containing `requirements.txt`).
+1. Extract the ZIP to a folder such as `D:\Projects\PayGuard`. Open that folder in VS Code (the folder containing `requirements.txt`).
 2. Open a PowerShell terminal in VS Code and run:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn ledgerguard.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn PayGuard.main:app --host 127.0.0.1 --port 8000
 ```
 
 3. Go to **http://127.0.0.1:8000**. The first launch creates `runtime/ledger.db` and imports the included mock ERP records (8 vendors, 80 invoices, 80 payments). Stop with Ctrl+C; restart with the same final command. Data is persistent. Run `http://127.0.0.1:8000/docs` for the OpenAPI interface.
@@ -30,16 +30,16 @@ py -3.12 -m venv .venv
 5. Open **Data integrations**, choose Payments, upload `data/sample_exception.csv`, click Validate preview, then Commit import. Re-uploading the same file skips the duplicate. It deliberately refers to an existing invoice and an unverified beneficiary.
 6. Open **Model evaluation** to inspect actual measured test metrics. Open **Audit trail** to verify the activity history.
 
-If port 8000 is taken, use `--port 8001` and open that port in the browser. If Python 3.12 is missing, install it and reopen VS Code. On macOS/Linux use `python3.12 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, and `.venv/bin/python -m uvicorn ledgerguard.main:app --host 127.0.0.1 --port 8000`.
+If port 8000 is taken, use `--port 8001` and open that port in the browser. If Python 3.12 is missing, install it and reopen VS Code. On macOS/Linux use `python3.12 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, and `.venv/bin/python -m uvicorn PayGuard.main:app --host 127.0.0.1 --port 8000`.
 
 ### Run automated checks
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m ledgerguard.train
+.\.venv\Scripts\python.exe -m PayGuard.train
 ```
 
-Stop the application before retraining; restart to load the new artifact. Training is deterministic and regenerates both the dataset and evaluation JSON. To regenerate the fictional source exports, `python -m ledgerguard.demo`. Do not delete your existing database casually. For a fresh demo, stop the server and point `LEDGER_DB` to a new path. For an empty environment (no fixture data), use `$env:LEDGER_SEED_DEMO='0'` and a new `$env:LEDGER_DB='runtime/empty.db'` before startup.
+Stop the application before retraining; restart to load the new artifact. Training is deterministic and regenerates both the dataset and evaluation JSON. To regenerate the fictional source exports, `python -m PayGuard.demo`. Do not delete your existing database casually. For a fresh demo, stop the server and point `LEDGER_DB` to a new path. For an empty environment (no fixture data), use `$env:LEDGER_SEED_DEMO='0'` and a new `$env:LEDGER_DB='runtime/empty.db'` before startup.
 
 Optional Docker packaging: `docker compose up --build` (Docker Desktop required). The compose port is bound to loopback, and a named volume persists the data. Docker execution was not verified in the build environment.
 
@@ -113,7 +113,7 @@ See [integration guide](docs/INTEGRATION.md) for CSV schema, JSON example, valid
 ## Repository layout
 
 ```text
-ledgerguard/    Python application, persistence, risk, synthetic generator, training, assistant
+PayGuard/    Python application, persistence, risk, synthetic generator, training, assistant
 static/         Responsive finance analyst console
 models/         Trained model artifact and exact evaluation metadata
 data/           Generated experiment CSV and fictional ERP source data
