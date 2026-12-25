@@ -1,2 +1,18 @@
+[project]
+name = "payguard"
+version = "1.0.0"
+description = "Enterprise Payment Risk and Reconciliation Platform"
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "fastapi==0.141.1",
+    "uvicorn==0.52.1",
+    "pydantic==2.13.4",
+    "numpy==2.3.5",
+    "scikit-learn==1.8.0",
+    "joblib==1.5.3",
+    "httpx==0.28.1"
+]
+
 [tool.vercel]
 entrypoint = "ledgerguard.main:app"
