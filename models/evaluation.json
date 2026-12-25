@@ -1,0 +1,111 @@
+{
+  "model_version": "ledger-risk-1.0",
+  "dataset": "Seeded synthetic payment-control experiment (not bank or customer data)",
+  "seed": 42,
+  "samples": 6000,
+  "positive_count": 421,
+  "positive_rate": 0.07016666666666667,
+  "split": {
+    "train": 3600,
+    "validation": 1200,
+    "test": 1200,
+    "test_positive": 84
+  },
+  "features": [
+    "amount_ratio",
+    "amount_log",
+    "invoice_missing",
+    "amount_mismatch",
+    "beneficiary_changed",
+    "vendor_mismatch",
+    "unapproved",
+    "duplicate_invoice",
+    "reference_reused",
+    "new_vendor",
+    "off_hours"
+  ],
+  "selected_model": "logistic_baseline",
+  "threshold": 0.6249999999999999,
+  "selection": "Highest validation average precision; threshold maximizes validation F1. Test set untouched during selection.",
+  "validation": {
+    "logistic_baseline": {
+      "precision": 0.242152466367713,
+      "recall": 0.6428571428571429,
+      "f1": 0.3517915309446254,
+      "pr_auc": 0.2993875081282297,
+      "roc_auc": 0.8114225977129204,
+      "accuracy": 0.8341666666666666,
+      "confusion_matrix": [
+        [
+          947,
+          169
+        ],
+        [
+          30,
+          54
+        ]
+      ]
+    },
+    "random_forest": {
+      "precision": 0.26993865030674846,
+      "recall": 0.5238095238095238,
+      "f1": 0.3562753036437247,
+      "pr_auc": 0.26178260877268267,
+      "roc_auc": 0.7995925072537975,
+      "accuracy": 0.8675,
+      "confusion_matrix": [
+        [
+          997,
+          119
+        ],
+        [
+          40,
+          44
+        ]
+      ]
+    }
+  },
+  "test": {
+    "logistic_baseline": {
+      "precision": 0.204,
+      "recall": 0.6071428571428571,
+      "f1": 0.30538922155688625,
+      "pr_auc": 0.3962073790173692,
+      "roc_auc": 0.8083397337429596,
+      "accuracy": 0.8066666666666666,
+      "confusion_matrix": [
+        [
+          917,
+          199
+        ],
+        [
+          33,
+          51
+        ]
+      ]
+    },
+    "random_forest": {
+      "precision": 0.22346368715083798,
+      "recall": 0.47619047619047616,
+      "f1": 0.3041825095057034,
+      "pr_auc": 0.2572727820058608,
+      "roc_auc": 0.7731908175456563,
+      "accuracy": 0.8475,
+      "confusion_matrix": [
+        [
+          977,
+          139
+        ],
+        [
+          44,
+          40
+        ]
+      ]
+    }
+  },
+  "test_thresholds": {
+    "logistic_baseline": 0.6249999999999999,
+    "random_forest": 0.5999999999999999
+  },
+  "limitations": "Synthetic labels use a probabilistic generator based on control risks. Class-weighted model scores are not calibrated fraud probabilities. Test metrics measure synthetic generalization only."
+}

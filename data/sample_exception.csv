@@ -1,0 +1,2 @@
+id,invoice_id,vendor_id,amount,beneficiary,bank_ref,occurred_at
+PAY-DEMO-NEW,INV-2026003,VEN-003,52362.94,BEN-UNVERIFIED,BNK-DEMO-NEW,2026-12-10T13:00:00+00:00

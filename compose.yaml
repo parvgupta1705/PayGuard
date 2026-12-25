@@ -1,0 +1,12 @@
+services:
+  ledgerguard:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LEDGER_DB: /app/runtime/ledger.db
+      LEDGER_SEED_DEMO: "1"
+    volumes:
+      - ledgerguard-data:/app/runtime
+volumes:
+  ledgerguard-data:
